@@ -13,9 +13,10 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 0.85rem clamp(1rem, 4vw, 2.5rem);
-  background: color-mix(in srgb, var(--forest) 94%, transparent);
-  backdrop-filter: blur(12px);
-  color: var(--cream);
+  background: var(--header);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
 }
 
 .brand {
@@ -35,15 +36,17 @@
     font-family: var(--font-display);
     font-size: 1.2rem;
     font-weight: 600;
+    color: var(--primary-deep);
   }
 
   small {
-    opacity: 0.75;
+    color: var(--muted);
     font-size: 0.72rem;
   }
 
   img {
     border-radius: 50%;
+    box-shadow: 0 8px 18px rgba(94, 154, 168, 0.2);
   }
 }
 
@@ -57,13 +60,14 @@
     text-decoration: none;
     padding: 0.55rem 0.85rem;
     border-radius: 999px;
-    opacity: 0.82;
+    opacity: 0.78;
     transition: opacity 0.2s ease, background 0.2s ease;
 
     &:hover,
     &.active {
       opacity: 1;
-      background: rgba(255, 255, 255, 0.1);
+      background: var(--primary-soft);
+      color: var(--primary-deep);
     }
   }
 }
@@ -82,9 +86,9 @@
 }
 
 .lang {
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  background: transparent;
-  color: inherit;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
   border-radius: 999px;
   padding: 0.45rem 0.8rem;
 }
@@ -95,8 +99,8 @@
   text-decoration: none;
   border-radius: 999px;
   padding: 0.65rem 1.05rem;
-  background: #fff;
-  color: var(--forest);
+  background: var(--primary);
+  color: #fff;
   font-weight: 600;
   transition: transform 0.2s ease;
 
@@ -121,7 +125,7 @@
     height: 2px;
     width: 1.25rem;
     margin-inline: auto;
-    background: #fff;
+    background: var(--primary-deep);
     transition: transform 0.25s ease;
   }
 }
@@ -136,8 +140,9 @@
   justify-content: space-between;
   gap: 1.25rem;
   padding: 2rem clamp(1rem, 4vw, 2.5rem);
-  background: var(--forest-deep);
-  color: rgba(255, 251, 243, 0.88);
+  background: #eef5f7;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
 }
 
 .footer-brand {
@@ -149,11 +154,12 @@
   strong {
     display: block;
     font-family: var(--font-display);
+    color: var(--primary-deep);
   }
 
   p {
     margin: 0.35rem 0 0;
-    opacity: 0.75;
+    color: var(--muted);
   }
 
   img {
@@ -167,9 +173,9 @@
   gap: 0.85rem;
 
   a {
-    color: inherit;
+    color: var(--primary-deep);
     text-decoration: none;
-    opacity: 0.8;
+    opacity: 0.85;
 
     &:hover {
       opacity: 1;
@@ -195,9 +201,9 @@
     gap: 0.25rem;
     padding: 0.75rem;
     border-radius: 1.1rem;
-    background: var(--forest);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+    background: #fff;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
     opacity: 0;
     pointer-events: none;
     transform: translateY(-8px);

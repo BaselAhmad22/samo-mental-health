@@ -8,89 +8,19 @@
 
   <section class="section">
     <div class="container">
-      @if (loading()) {
-        <p class="muted">{{ lang.t('loading') }}</p>
-      } @else {
-        <form class="form" (ngSubmit)="submit()" #f="ngForm">
-          <div class="field">
-            <label for="full_name">{{ lang.t('labelName') }}</label>
-            <input id="full_name" name="full_name" [(ngModel)]="form.full_name" required minlength="2" />
-          </div>
-          <div class="field">
-            <label for="phone">{{ lang.t('labelPhone') }}</label>
-            <input id="phone" name="phone" [(ngModel)]="form.phone" required minlength="7" />
-          </div>
-          <div class="field">
-            <label for="email">{{ lang.t('labelEmail') }}</label>
-            <input id="email" name="email" type="email" [(ngModel)]="form.email" />
-          </div>
-          <div class="field">
-            <label for="service_id">{{ lang.t('labelService') }}</label>
-            <select id="service_id" name="service_id" [(ngModel)]="form.service_id" required>
-              <option [ngValue]="0" disabled>{{ lang.t('selectService') }}</option>
-              @for (s of services(); track s.id) {
-                <option [ngValue]="s.id">{{ nameOf(s) }}</option>
-              }
-            </select>
-          </div>
-          <div class="field">
-            <label for="therapist_id">{{ lang.t('labelTherapist') }}</label>
-            <select id="therapist_id" name="therapist_id" [(ngModel)]="form.therapist_id" (ngModelChange)="loadSlots()">
-              <option [ngValue]="0">{{ lang.t('anyTherapist') }}</option>
-              @for (t of therapists(); track t.id) {
-                <option [ngValue]="t.id">{{ nameOf(t) }}</option>
-              }
-            </select>
-          </div>
-          <div class="field">
-            <label for="appointment_date">{{ lang.t('labelDate') }}</label>
-            <input
-              id="appointment_date"
-              name="appointment_date"
-              type="date"
-              [min]="minDate()"
-              [(ngModel)]="form.appointment_date"
-              (ngModelChange)="loadSlots()"
-              required
-            />
-          </div>
-          <div class="field wide">
-            <label>{{ lang.t('labelTime') }}</label>
-            <div class="slots">
-              @if (slots().length === 0) {
-                <p class="muted">{{ lang.t('noSlots') }}</p>
-              } @else {
-                @for (slot of slots(); track slot) {
-                  <button type="button" class="slot" [class.active]="form.start_time === slot" (click)="form.start_time = slot">
-                    {{ slot }}
-                  </button>
-                }
-              }
-            </div>
-          </div>
-          <div class="field wide">
-            <label for="notes">{{ lang.t('labelNotes') }}</label>
-            <textarea id="notes" name="notes" rows="3" [(ngModel)]="form.notes"></textarea>
-          </div>
-
-          @if (error()) {
-            <p class="error wide">{{ error() }}</p>
-          }
-          @if (success(); as ok) {
-            <div class="success wide">
-              <strong>{{ lang.t('successTitle') }}</strong>
-              <p>{{ ok.message }}</p>
-              <p>{{ lang.t('reference') }}: <code>{{ ok.reference }}</code></p>
-            </div>
-          }
-
-          <div class="wide">
-            <button class="btn-primary submit" type="submit" [disabled]="submitting() || !form.start_time || f.invalid">
-              {{ submitting() ? lang.t('submitting') : lang.t('submit') }}
-            </button>
-          </div>
-        </form>
-      }
+      <div class="wa-card">
+        <div class="wa-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="34" height="34" fill="none">
+            <path fill="#fff" d="M16.02 4C9.4 4 4.03 9.37 4.03 15.99c0 2.1.55 4.07 1.51 5.78L4 28l6.4-1.68a11.9 11.9 0 0 0 5.62 1.43h.01c6.62 0 11.99-5.37 11.99-11.99C28.02 9.37 22.65 4 16.02 4Zm6.98 16.95c-.29.82-1.7 1.5-2.38 1.6-.61.08-1.38.12-2.23-.14-.51-.15-1.17-.38-2.02-.74-3.56-1.54-5.88-5.12-6.06-5.36-.17-.24-1.43-1.9-1.43-3.63 0-1.72.9-2.57 1.22-2.92.32-.35.7-.44.93-.44h.67c.22 0 .5-.08.78.6.29.7.98 2.4 1.07 2.57.09.18.14.38.03.61-.12.24-.18.38-.35.59-.17.2-.37.46-.53.62-.17.17-.35.35-.15.69.2.35.9 1.48 1.93 2.4 1.33 1.18 2.45 1.55 2.8 1.72.35.18.55.15.75-.09.2-.24.87-1.01 1.1-1.36.23-.35.47-.29.79-.17.32.12 2.05.97 2.4 1.14.35.18.58.26.67.41.08.15.08.88-.21 1.7Z"/>
+          </svg>
+        </div>
+        <h2>{{ lang.t('bookPhoneLabel') }}</h2>
+        <p class="phone">{{ phoneDisplay }}</p>
+        <p class="hint">{{ lang.t('bookWhatsappHint') }}</p>
+        <a class="btn-whatsapp" [href]="whatsappHref" target="_blank" rel="noopener noreferrer">
+          {{ lang.t('bookWhatsappCta') }}
+        </a>
+      </div>
     </div>
   </section>
 </div>

@@ -1,16 +1,8 @@
 .banner {
-  background: linear-gradient(180deg, #325343, #2f4d3f);
-  color: var(--cream);
+  background:
+    radial-gradient(circle at 15% 20%, rgba(215, 236, 241, 0.95), transparent 45%),
+    linear-gradient(180deg, #f7fbfd, #eef5f7);
   padding: 3.5rem 0 2.5rem;
-
-  .section-head h1,
-  .section-head p {
-    color: inherit;
-  }
-
-  .section-head p {
-    opacity: 0.85;
-  }
 }
 
 .grid {
@@ -32,6 +24,7 @@
     margin: 0;
     font-family: var(--font-display);
     font-size: 1.4rem;
+    color: var(--primary-deep);
   }
 
   p {
@@ -46,15 +39,15 @@
   }
 }
 
-.card:nth-child(3n + 1) { background: #f4fbf1; }
-.card:nth-child(3n + 2) { background: #f1f8f8; }
-.card:nth-child(3n) { background: #fbf4f0; }
+.card:nth-child(3n + 1) { background: #f2f9fb; }
+.card:nth-child(3n + 2) { background: #f4faf8; }
+.card:nth-child(3n) { background: #fbf5f1; }
 
 .icon {
   width: 3rem;
   height: 3rem;
   border-radius: 1rem;
-  background: rgba(57, 122, 74, 0.12);
+  background: rgba(94, 154, 168, 0.14);
   position: relative;
 
   &::before {
@@ -62,18 +55,18 @@
     position: absolute;
     inset: 30%;
     border-radius: 50%;
-    background: var(--green);
+    background: var(--primary);
   }
 
   &[data-icon='video']::before { border-radius: 0.3rem; }
-  &[data-icon='people']::before { box-shadow: 0.45rem 0 0 color-mix(in srgb, var(--green) 60%, white); }
+  &[data-icon='people']::before { box-shadow: 0.45rem 0 0 color-mix(in srgb, var(--primary) 60%, white); }
   &[data-icon='wave']::before { border-radius: 40% 60%; transform: rotate(-16deg); }
 }
 
 .meta {
   display: flex;
   justify-content: space-between;
-  color: var(--forest);
+  color: var(--primary-deep);
   font-weight: 600;
 }
 

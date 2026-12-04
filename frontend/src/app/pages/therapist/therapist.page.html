@@ -16,9 +16,7 @@
               <p class="title">{{ pick(t.title_ar, t.title_en) }}</p>
               <p class="specialty">{{ pick(t.specialty_ar, t.specialty_en) }}</p>
               <p class="years">{{ t.years_experience }} {{ lang.t('years') }}</p>
-              <a class="btn-primary" [routerLink]="['/book']" [queryParams]="{ therapist: t.id }">
-                {{ lang.t('bookWith') }}
-              </a>
+              <p class="book-note">{{ lang.t('bookViaSecretary') }}</p>
             </aside>
 
             <div class="details">

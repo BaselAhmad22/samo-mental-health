@@ -18,8 +18,8 @@
   top: 5.5rem;
   padding: 1.5rem;
   border-radius: 1.5rem;
-  background: linear-gradient(180deg, #325343, #2a4639);
-  color: var(--cream);
+  background: linear-gradient(180deg, #5e9aa8, #3f7380);
+  color: #fff;
   box-shadow: var(--shadow);
 
   h1 {
@@ -33,12 +33,16 @@
   .specialty,
   .years {
     margin: 0.45rem 0 0;
-    opacity: 0.9;
+    opacity: 0.92;
   }
 
-  .btn-primary {
-    margin-top: 1.2rem;
-    width: 100%;
+  .book-note {
+    margin: 1.15rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    opacity: 0.92;
+    line-height: 1.55;
+    font-size: 0.95rem;
   }
 }
 
@@ -63,8 +67,8 @@ blockquote {
   margin: 0;
   padding: 1.2rem 1.3rem;
   border-radius: 1.2rem;
-  background: #eef8ea;
-  color: var(--forest-deep);
+  background: var(--primary-soft);
+  color: var(--primary-deep);
   font-family: var(--font-display);
   font-size: 1.35rem;
   line-height: 1.45;

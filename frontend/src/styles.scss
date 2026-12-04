@@ -1,23 +1,32 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Overpass:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Literata:opsz,wght@7..72,500;7..72,600;7..72,700&family=Manrope:wght@400;500;600;700&display=swap');
 
 :root {
-  --forest: #325343;
-  --forest-deep: #184c3d;
-  --green: #397a4a;
-  --green-soft: #a6de9b;
-  --teal: #457777;
-  --teal-soft: #a1d9d8;
-  --orange: #c47b5a;
-  --cream: #fffcf6;
-  --cream-soft: #f7f0e6;
-  --bg: #f5f7f5;
-  --ink: #252625;
-  --muted: #4a4d4a;
-  --line: rgba(50, 83, 67, 0.12);
-  --font-display: 'Fraunces', 'IBM Plex Sans Arabic', serif;
-  --font-body: 'Overpass', 'IBM Plex Sans Arabic', sans-serif;
+  --bg: #f3f7f9;
+  --surface: #ffffff;
+  --primary: #5e9aa8;
+  --primary-deep: #3f7380;
+  --primary-soft: #d7ecf1;
+  --accent: #e8c4b0;
+  --accent-soft: #f6e8df;
+  --ink: #2f3a42;
+  --muted: #6b7780;
+  --line: rgba(63, 115, 128, 0.14);
+  --cream: #fafbfc;
+  --header: rgba(255, 255, 255, 0.88);
+  --shadow: 0 18px 40px rgba(63, 115, 128, 0.08);
+  --font-display: 'Literata', 'IBM Plex Sans Arabic', serif;
+  --font-body: 'Manrope', 'IBM Plex Sans Arabic', sans-serif;
   --radius: 1.35rem;
-  --shadow: 0 18px 40px rgba(24, 76, 61, 0.08);
+
+  /* legacy aliases used across pages */
+  --forest: var(--primary-deep);
+  --forest-deep: #2d5964;
+  --green: var(--primary);
+  --green-soft: var(--primary-soft);
+  --teal: #6ba3b5;
+  --teal-soft: #d7ecf1;
+  --orange: var(--accent);
+  --cream-soft: #f7f3ef;
 }
 
 *,
@@ -35,7 +44,10 @@ body {
   min-height: 100vh;
   font-family: var(--font-body);
   color: var(--ink);
-  background: var(--bg);
+  background:
+    radial-gradient(circle at 12% -8%, rgba(215, 236, 241, 0.9), transparent 42%),
+    radial-gradient(circle at 88% 0%, rgba(246, 232, 223, 0.7), transparent 38%),
+    var(--bg);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -56,7 +68,7 @@ img {
 }
 
 ::selection {
-  background: rgba(166, 222, 155, 0.45);
+  background: rgba(94, 154, 168, 0.22);
 }
 
 .page {
@@ -83,7 +95,7 @@ img {
     font-weight: 600;
     line-height: 1.15;
     font-size: clamp(1.9rem, 3.6vw, 3rem);
-    color: var(--forest-deep);
+    color: var(--primary-deep);
   }
 
   p {
@@ -96,13 +108,14 @@ img {
 
 .btn-primary,
 .btn-light,
-.btn-outline {
+.btn-outline,
+.btn-whatsapp {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
+  gap: 0.45rem;
   border-radius: 999px;
-  padding: 0.85rem 1.25rem;
+  padding: 0.9rem 1.3rem;
   text-decoration: none;
   border: 0;
   cursor: pointer;
@@ -111,24 +124,40 @@ img {
 }
 
 .btn-primary {
-  background: var(--green-soft);
-  color: var(--forest-deep);
+  background: var(--primary);
+  color: #fff;
 
   &:hover {
     transform: translateY(-1px);
-    box-shadow: 0 12px 24px rgba(57, 122, 74, 0.18);
+    box-shadow: 0 12px 24px rgba(94, 154, 168, 0.25);
+  }
+}
+
+.btn-whatsapp {
+  background: #25d366;
+  color: #fff;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 24px rgba(37, 211, 102, 0.28);
   }
 }
 
 .btn-light {
   background: #fff;
-  color: var(--forest);
+  color: var(--primary-deep);
 }
 
 .btn-outline {
   background: transparent;
   color: inherit;
   border: 1px solid currentColor;
+}
+
+.btn-outline.dark {
+  color: var(--primary-deep);
+  border-color: rgba(63, 115, 128, 0.28);
+  text-decoration: none;
 }
 
 .wave {

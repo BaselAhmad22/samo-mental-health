@@ -21,7 +21,7 @@
                 <span>{{ s.duration_minutes }} {{ lang.t('minutes') }}</span>
                 <span>{{ lang.t('fromPrice') }} {{ s.price | number:'1.0-0' }}</span>
               </div>
-              <a class="btn-primary" [routerLink]="['/book']" [queryParams]="{ service: s.id }">{{ lang.t('ctaStart') }}</a>
+              <a class="btn-primary" routerLink="/book">{{ lang.t('ctaStart') }}</a>
             </article>
           }
         </div>

@@ -42,10 +42,10 @@ export const DICT = {
     ar: 'اطّلع على التفاصيل الكاملة لكل معالج قبل الحجز.',
     en: 'Review full profiles before you book.'
   },
-  how3Title: { ar: 'احجز بخطوات هادئة', en: 'Book calmly' },
+  how3Title: { ar: 'تواصل عبر واتساب', en: 'Message on WhatsApp' },
   how3Text: {
-    ar: 'أرسل طلبك وسنتواصل معك لتأكيد الموعد.',
-    en: 'Send your request and we will confirm your appointment.'
+    ar: 'السكرتاريا تنسّق موعدك بهدوء حسب توفر الأخصائي المناسب.',
+    en: 'Our secretary calmly coordinates your appointment with the right therapist.'
   },
   servicesTitle: { ar: 'خدمات مصمّمة لراحتك', en: 'Care designed for ease' },
   servicesLead: {
@@ -61,8 +61,11 @@ export const DICT = {
   },
   viewProfile: { ar: 'عرض الملف', en: 'View profile' },
   years: { ar: 'سنوات خبرة', en: 'years experience' },
-  bookWith: { ar: 'احجز مع هذا الأخصائي', en: 'Book with this therapist' },
   backTeam: { ar: 'العودة للفريق', en: 'Back to therapists' },
+  bookViaSecretary: {
+    ar: 'الحجز يتم عبر السكرتاريا على واتساب لتنسيق الموعد المناسب.',
+    en: 'Booking is handled by our secretary on WhatsApp to arrange a suitable time.'
+  },
   education: { ar: 'التعليم العلمي', en: 'Education' },
   languages: { ar: 'اللغات', en: 'Languages' },
   approach: { ar: 'أسلوب العلاج', en: 'Approach' },
@@ -84,38 +87,31 @@ export const DICT = {
     ar: 'كل ملف يعرض التعليم، الأسلوب، اللغات، ومجالات التركيز قبل الحجز.',
     en: 'Every profile shows education, approach, languages, and focus areas before booking.'
   },
-  aboutValue3: { ar: 'حجز بسيط', en: 'Simple booking' },
+  aboutValue3: { ar: 'حجز عبر واتساب', en: 'WhatsApp booking' },
   aboutValue3Text: {
-    ar: 'خطوات قصيرة، بدون ضغط، مع تأكيد بشري لاحق للموعد.',
-    en: 'Short steps, no pressure, with a human confirmation afterward.'
+    ar: 'السكرتاريا تستقبل طلبك وتنسّق الموعد مع الأخصائي المناسب.',
+    en: 'Our secretary receives your request and coordinates with the right therapist.'
   },
-  bookTitle: { ar: 'احجز موعدك', en: 'Book your session' },
+  bookTitle: { ar: 'احجز موعدك عبر واتساب', en: 'Book via WhatsApp' },
   bookLead: {
-    ar: 'املأ التفاصيل وسنعود إليك لتأكيد الموعد.',
-    en: 'Share a few details and we will confirm soon.'
+    ar: 'اضغط على الزر للتواصل مباشرة مع السكرتاريا، وهي بتنسّق الموعد المناسب لك.',
+    en: 'Tap the button to message our secretary directly. They will arrange a suitable appointment for you.'
   },
-  labelName: { ar: 'الاسم الكامل', en: 'Full name' },
-  labelPhone: { ar: 'رقم الهاتف', en: 'Phone number' },
-  labelEmail: { ar: 'البريد (اختياري)', en: 'Email (optional)' },
-  labelService: { ar: 'الخدمة', en: 'Service' },
-  labelTherapist: { ar: 'الأخصائي', en: 'Therapist' },
-  labelDate: { ar: 'التاريخ', en: 'Date' },
-  labelTime: { ar: 'الوقت', en: 'Time' },
-  labelNotes: { ar: 'ملاحظات (اختياري)', en: 'Notes (optional)' },
-  anyTherapist: { ar: 'أي أخصائي متاح', en: 'Any available therapist' },
-  submit: { ar: 'إرسال طلب الحجز', en: 'Submit booking' },
-  submitting: { ar: 'جارٍ الإرسال...', en: 'Sending...' },
-  successTitle: { ar: 'وصلنا طلبك', en: 'We received your request' },
-  reference: { ar: 'رقم الحجز', en: 'Booking reference' },
+  bookWhatsappCta: { ar: 'فتح محادثة واتساب', en: 'Open WhatsApp chat' },
+  bookWhatsappHint: {
+    ar: 'رقم السكرتاريا جاهز لاستقبال طلبات الحجز وتنسيق المواعيد مع الأخصائيين.',
+    en: 'Our secretary number is ready to receive booking requests and coordinate with therapists.'
+  },
+  bookWhatsappMessage: {
+    ar: 'مرحباً، أرغب بحجز موعد في منصة سمو للصحة النفسية.',
+    en: 'Hello, I would like to book an appointment with Samo Mental Health.'
+  },
+  bookPhoneLabel: { ar: 'رقم واتساب السكرتاريا', en: 'Secretary WhatsApp number' },
   loading: { ar: 'جارٍ التحميل...', en: 'Loading...' },
   footerNote: {
     ar: 'سمو · مساحة هادئة للصحة النفسية',
     en: 'Samo · A calm space for mental health'
   },
-  selectService: { ar: 'اختر خدمة', en: 'Select a service' },
-  selectTime: { ar: 'اختر وقتاً', en: 'Select a time' },
-  noSlots: { ar: 'لا توجد أوقات متاحة لهذا اليوم', en: 'No slots available for this day' },
-  errorGeneric: { ar: 'تعذّر إرسال الطلب. حاول مرة أخرى.', en: 'Could not submit. Please try again.' },
   notFound: { ar: 'لم نجد هذا الملف.', en: 'Profile not found.' }
 } as const;
 
