@@ -7,17 +7,26 @@
 
       <div class="type-cards">
         <a class="type-card green" routerLink="/services">
-          <div class="illus" aria-hidden="true"></div>
+          <div class="illus individual" aria-hidden="true">
+            <span class="person"></span>
+            <span class="plant"></span>
+          </div>
           <strong>{{ lang.t('cardIndividual') }}</strong>
           <span>{{ lang.t('cardIndividualSub') }} →</span>
         </a>
         <a class="type-card teal" routerLink="/book">
-          <div class="illus" aria-hidden="true"></div>
+          <div class="illus couples" aria-hidden="true">
+            <span class="person a"></span>
+            <span class="person b"></span>
+          </div>
           <strong>{{ lang.t('cardCouples') }}</strong>
           <span>{{ lang.t('cardCouplesSub') }} →</span>
         </a>
         <a class="type-card orange" routerLink="/team">
-          <div class="illus" aria-hidden="true"></div>
+          <div class="illus online" aria-hidden="true">
+            <span class="screen"></span>
+            <span class="person"></span>
+          </div>
           <strong>{{ lang.t('cardOnline') }}</strong>
           <span>{{ lang.t('cardOnlineSub') }} →</span>
         </a>

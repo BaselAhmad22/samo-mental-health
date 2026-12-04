@@ -72,32 +72,84 @@
 
 .illus {
   width: 100%;
-  height: 96px;
+  height: 108px;
   border-radius: 1rem;
-  background:
-    radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.7), transparent 40%),
-    linear-gradient(145deg, rgba(50, 83, 67, 0.18), rgba(255, 255, 255, 0.35));
   position: relative;
   overflow: hidden;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.15));
+}
 
-  &::before,
+.illus .person {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #325343;
+  bottom: 28px;
+  left: 28px;
+
   &::after {
     content: '';
     position: absolute;
-    border-radius: 50%;
-    background: rgba(50, 83, 67, 0.22);
+    width: 46px;
+    height: 34px;
+    border-radius: 18px 18px 8px 8px;
+    background: #457777;
+    left: -6px;
+    top: 28px;
   }
+}
+
+.illus .plant {
+  position: absolute;
+  right: 24px;
+  bottom: 22px;
+  width: 18px;
+  height: 42px;
+  border-radius: 999px;
+  background: #5faa41;
 
   &::before {
-    width: 42px;
-    height: 42px;
-    inset: 28px auto auto 24px;
+    content: '';
+    position: absolute;
+    width: 28px;
+    height: 18px;
+    border-radius: 50%;
+    background: #a6de9b;
+    top: -6px;
+    left: -5px;
   }
+}
+
+.illus.couples .person.a { left: 24px; background: #325343; }
+.illus.couples .person.b {
+  left: 52px;
+  background: #c47b5a;
+  &::after { background: #a1d9d8; }
+}
+
+.illus.online .screen {
+  position: absolute;
+  inset: 18px 22px 34px;
+  border-radius: 14px;
+  background: #fff;
+  border: 3px solid #325343;
+}
+
+.illus.online .person {
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 18px;
+  width: 28px;
+  height: 28px;
+  z-index: 1;
 
   &::after {
-    width: 58px;
-    height: 58px;
-    inset: auto 18px 12px auto;
+    width: 38px;
+    height: 26px;
+    left: -5px;
+    top: 24px;
+    background: #397a4a;
   }
 }
 
