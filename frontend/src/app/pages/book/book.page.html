@@ -1,22 +1,31 @@
 <div class="page book">
-  <section class="banner">
-    <div class="container section-head">
-      <h1>{{ lang.t('bookTitle') }}</h1>
-      <p>{{ lang.t('bookLead') }}</p>
-    </div>
-  </section>
+  <section class="book-stage">
+    <div class="glow glow-a" aria-hidden="true"></div>
+    <div class="glow glow-b" aria-hidden="true"></div>
+    <div class="glow glow-c" aria-hidden="true"></div>
 
-  <section class="section">
-    <div class="container">
+    <div class="container book-inner">
+      <div class="intro">
+        <p class="eyebrow">{{ lang.t('navBook') }}</p>
+        <h1>{{ lang.t('bookTitle') }}</h1>
+        <p class="lead">{{ lang.t('bookLead') }}</p>
+      </div>
+
       <div class="wa-card">
-        <div class="wa-icon" aria-hidden="true">
-          <svg viewBox="0 0 32 32" width="34" height="34" fill="none">
-            <path fill="#fff" d="M16.02 4C9.4 4 4.03 9.37 4.03 15.99c0 2.1.55 4.07 1.51 5.78L4 28l6.4-1.68a11.9 11.9 0 0 0 5.62 1.43h.01c6.62 0 11.99-5.37 11.99-11.99C28.02 9.37 22.65 4 16.02 4Zm6.98 16.95c-.29.82-1.7 1.5-2.38 1.6-.61.08-1.38.12-2.23-.14-.51-.15-1.17-.38-2.02-.74-3.56-1.54-5.88-5.12-6.06-5.36-.17-.24-1.43-1.9-1.43-3.63 0-1.72.9-2.57 1.22-2.92.32-.35.7-.44.93-.44h.67c.22 0 .5-.08.78.6.29.7.98 2.4 1.07 2.57.09.18.14.38.03.61-.12.24-.18.38-.35.59-.17.2-.37.46-.53.62-.17.17-.35.35-.15.69.2.35.9 1.48 1.93 2.4 1.33 1.18 2.45 1.55 2.8 1.72.35.18.55.15.75-.09.2-.24.87-1.01 1.1-1.36.23-.35.47-.29.79-.17.32.12 2.05.97 2.4 1.14.35.18.58.26.67.41.08.15.08.88-.21 1.7Z"/>
-          </svg>
+        <div class="wa-top">
+          <div class="wa-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="34" height="34" fill="none">
+              <path fill="#fff" d="M16.02 4C9.4 4 4.03 9.37 4.03 15.99c0 2.1.55 4.07 1.51 5.78L4 28l6.4-1.68a11.9 11.9 0 0 0 5.62 1.43h.01c6.62 0 11.99-5.37 11.99-11.99C28.02 9.37 22.65 4 16.02 4Zm6.98 16.95c-.29.82-1.7 1.5-2.38 1.6-.61.08-1.38.12-2.23-.14-.51-.15-1.17-.38-2.02-.74-3.56-1.54-5.88-5.12-6.06-5.36-.17-.24-1.43-1.9-1.43-3.63 0-1.72.9-2.57 1.22-2.92.32-.35.7-.44.93-.44h.67c.22 0 .5-.08.78.6.29.7.98 2.4 1.07 2.57.09.18.14.38.03.61-.12.24-.18.38-.35.59-.17.2-.37.46-.53.62-.17.17-.35.35-.15.69.2.35.9 1.48 1.93 2.4 1.33 1.18 2.45 1.55 2.8 1.72.35.18.55.15.75-.09.2-.24.87-1.01 1.1-1.36.23-.35.47-.29.79-.17.32.12 2.05.97 2.4 1.14.35.18.58.26.67.41.08.15.08.88-.21 1.7Z"/>
+            </svg>
+          </div>
+          <div>
+            <h2>{{ lang.t('bookPhoneLabel') }}</h2>
+            <p class="hint">{{ lang.t('bookWhatsappHint') }}</p>
+          </div>
         </div>
-        <h2>{{ lang.t('bookPhoneLabel') }}</h2>
-        <p class="phone">{{ phoneDisplay }}</p>
-        <p class="hint">{{ lang.t('bookWhatsappHint') }}</p>
+
+        <div class="phone-chip">{{ phoneDisplay }}</div>
+
         <a class="btn-whatsapp" [href]="whatsappHref" target="_blank" rel="noopener noreferrer">
           {{ lang.t('bookWhatsappCta') }}
         </a>
