@@ -28,6 +28,23 @@ export interface TherapistItem {
   years_experience: number;
 }
 
+export interface TherapistDetail extends TherapistItem {
+  education_ar: string;
+  education_en: string;
+  languages_ar: string;
+  languages_en: string;
+  approach_ar: string;
+  approach_en: string;
+  focus_areas_ar: string;
+  focus_areas_en: string;
+  session_types_ar: string;
+  session_types_en: string;
+  quote_ar: string;
+  quote_en: string;
+  availability_ar: string;
+  availability_en: string;
+}
+
 export interface BookingPayload {
   service_id: number;
   therapist_id?: number | null;
@@ -51,6 +68,10 @@ export class ApiService {
 
   getTherapists() {
     return this.http.get<TherapistItem[]>(`${this.base}/api/therapists`);
+  }
+
+  getTherapist(id: number) {
+    return this.http.get<TherapistDetail>(`${this.base}/api/therapists/${id}`);
   }
 
   getSlots(date: string, therapistId?: number | null) {

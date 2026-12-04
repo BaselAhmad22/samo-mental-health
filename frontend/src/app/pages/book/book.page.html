@@ -1,0 +1,96 @@
+<div class="page book">
+  <section class="banner">
+    <div class="container section-head">
+      <h1>{{ lang.t('bookTitle') }}</h1>
+      <p>{{ lang.t('bookLead') }}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      @if (loading()) {
+        <p class="muted">{{ lang.t('loading') }}</p>
+      } @else {
+        <form class="form" (ngSubmit)="submit()" #f="ngForm">
+          <div class="field">
+            <label for="full_name">{{ lang.t('labelName') }}</label>
+            <input id="full_name" name="full_name" [(ngModel)]="form.full_name" required minlength="2" />
+          </div>
+          <div class="field">
+            <label for="phone">{{ lang.t('labelPhone') }}</label>
+            <input id="phone" name="phone" [(ngModel)]="form.phone" required minlength="7" />
+          </div>
+          <div class="field">
+            <label for="email">{{ lang.t('labelEmail') }}</label>
+            <input id="email" name="email" type="email" [(ngModel)]="form.email" />
+          </div>
+          <div class="field">
+            <label for="service_id">{{ lang.t('labelService') }}</label>
+            <select id="service_id" name="service_id" [(ngModel)]="form.service_id" required>
+              <option [ngValue]="0" disabled>{{ lang.t('selectService') }}</option>
+              @for (s of services(); track s.id) {
+                <option [ngValue]="s.id">{{ nameOf(s) }}</option>
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label for="therapist_id">{{ lang.t('labelTherapist') }}</label>
+            <select id="therapist_id" name="therapist_id" [(ngModel)]="form.therapist_id" (ngModelChange)="loadSlots()">
+              <option [ngValue]="0">{{ lang.t('anyTherapist') }}</option>
+              @for (t of therapists(); track t.id) {
+                <option [ngValue]="t.id">{{ nameOf(t) }}</option>
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label for="appointment_date">{{ lang.t('labelDate') }}</label>
+            <input
+              id="appointment_date"
+              name="appointment_date"
+              type="date"
+              [min]="minDate()"
+              [(ngModel)]="form.appointment_date"
+              (ngModelChange)="loadSlots()"
+              required
+            />
+          </div>
+          <div class="field wide">
+            <label>{{ lang.t('labelTime') }}</label>
+            <div class="slots">
+              @if (slots().length === 0) {
+                <p class="muted">{{ lang.t('noSlots') }}</p>
+              } @else {
+                @for (slot of slots(); track slot) {
+                  <button type="button" class="slot" [class.active]="form.start_time === slot" (click)="form.start_time = slot">
+                    {{ slot }}
+                  </button>
+                }
+              }
+            </div>
+          </div>
+          <div class="field wide">
+            <label for="notes">{{ lang.t('labelNotes') }}</label>
+            <textarea id="notes" name="notes" rows="3" [(ngModel)]="form.notes"></textarea>
+          </div>
+
+          @if (error()) {
+            <p class="error wide">{{ error() }}</p>
+          }
+          @if (success(); as ok) {
+            <div class="success wide">
+              <strong>{{ lang.t('successTitle') }}</strong>
+              <p>{{ ok.message }}</p>
+              <p>{{ lang.t('reference') }}: <code>{{ ok.reference }}</code></p>
+            </div>
+          }
+
+          <div class="wide">
+            <button class="btn-primary submit" type="submit" [disabled]="submitting() || !form.start_time || f.invalid">
+              {{ submitting() ? lang.t('submitting') : lang.t('submit') }}
+            </button>
+          </div>
+        </form>
+      }
+    </div>
+  </section>
+</div>

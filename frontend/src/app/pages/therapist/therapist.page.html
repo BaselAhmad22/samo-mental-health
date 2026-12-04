@@ -1,0 +1,60 @@
+<div class="page therapist">
+  <section class="section">
+    <div class="container">
+      <a class="back" routerLink="/team">← {{ lang.t('backTeam') }}</a>
+
+      @if (loading()) {
+        <p class="muted">{{ lang.t('loading') }}</p>
+      } @else if (missing() || !therapist()) {
+        <p class="muted">{{ lang.t('notFound') }}</p>
+      } @else {
+        @if (therapist(); as t) {
+          <div class="profile">
+            <aside class="hero-card">
+              <div class="avatar" [style.background]="t.avatar_color">{{ t.initials }}</div>
+              <h1>{{ pick(t.name_ar, t.name_en) }}</h1>
+              <p class="title">{{ pick(t.title_ar, t.title_en) }}</p>
+              <p class="specialty">{{ pick(t.specialty_ar, t.specialty_en) }}</p>
+              <p class="years">{{ t.years_experience }} {{ lang.t('years') }}</p>
+              <a class="btn-primary" [routerLink]="['/book']" [queryParams]="{ therapist: t.id }">
+                {{ lang.t('bookWith') }}
+              </a>
+            </aside>
+
+            <div class="details">
+              <blockquote>{{ pick(t.quote_ar, t.quote_en) }}</blockquote>
+              <p class="bio">{{ pick(t.bio_ar, t.bio_en) }}</p>
+
+              <div class="blocks">
+                <article>
+                  <h2>{{ lang.t('education') }}</h2>
+                  <p>{{ pick(t.education_ar, t.education_en) }}</p>
+                </article>
+                <article>
+                  <h2>{{ lang.t('languages') }}</h2>
+                  <p>{{ pick(t.languages_ar, t.languages_en) }}</p>
+                </article>
+                <article>
+                  <h2>{{ lang.t('approach') }}</h2>
+                  <p>{{ pick(t.approach_ar, t.approach_en) }}</p>
+                </article>
+                <article>
+                  <h2>{{ lang.t('focus') }}</h2>
+                  <p>{{ pick(t.focus_areas_ar, t.focus_areas_en) }}</p>
+                </article>
+                <article>
+                  <h2>{{ lang.t('sessions') }}</h2>
+                  <p>{{ pick(t.session_types_ar, t.session_types_en) }}</p>
+                </article>
+                <article>
+                  <h2>{{ lang.t('availability') }}</h2>
+                  <p>{{ pick(t.availability_ar, t.availability_en) }}</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        }
+      }
+    </div>
+  </section>
+</div>

@@ -1,20 +1,22 @@
 import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { LangService } from '../core/lang.service';
-import { ApiService, ServiceItem, TherapistItem } from '../core/api.service';
+import { ApiService, ServiceItem, TherapistItem } from '../../core/api.service';
+import { LangService } from '../../core/lang.service';
 
 @Component({
-  selector: 'app-home',
+  selector: 'app-book-page',
   standalone: true,
   imports: [CommonModule, FormsModule],
-  templateUrl: './home.component.html',
-  styleUrl: './home.component.scss'
+  templateUrl: './book.page.html',
+  styleUrl: './book.page.scss'
 })
-export class HomeComponent implements OnInit {
+export class BookPage implements OnInit {
   readonly lang = inject(LangService);
   private readonly api = inject(ApiService);
+  private readonly route = inject(ActivatedRoute);
 
   services = signal<ServiceItem[]>([]);
   therapists = signal<TherapistItem[]>([]);
@@ -23,7 +25,6 @@ export class HomeComponent implements OnInit {
   submitting = signal(false);
   success = signal<{ reference: string; message: string } | null>(null);
   error = signal('');
-  revealed = signal(false);
 
   form = {
     full_name: '',
@@ -36,22 +37,22 @@ export class HomeComponent implements OnInit {
     notes: ''
   };
 
-  minDate = computed(() => {
-    const d = new Date();
-    return d.toISOString().slice(0, 10);
-  });
+  minDate = computed(() => new Date().toISOString().slice(0, 10));
 
   ngOnInit(): void {
-    requestAnimationFrame(() => this.revealed.set(true));
+    const qp = this.route.snapshot.queryParamMap;
+    const serviceId = Number(qp.get('service') || 0);
+    const therapistId = Number(qp.get('therapist') || 0);
 
     Promise.all([
       firstValueFrom(this.api.getServices()),
       firstValueFrom(this.api.getTherapists())
     ])
       .then(([services, therapists]) => {
-        this.services.set(services ?? []);
-        this.therapists.set(therapists ?? []);
-        if (services?.length) this.form.service_id = services[0].id;
+        this.services.set(services);
+        this.therapists.set(therapists);
+        this.form.service_id = serviceId || services[0]?.id || 0;
+        this.form.therapist_id = therapistId || 0;
         const tomorrow = new Date();
         tomorrow.setDate(tomorrow.getDate() + 1);
         this.form.appointment_date = tomorrow.toISOString().slice(0, 10);
@@ -63,8 +64,7 @@ export class HomeComponent implements OnInit {
 
   loadSlots(): void {
     if (!this.form.appointment_date) return;
-    const tid = this.form.therapist_id || null;
-    this.api.getSlots(this.form.appointment_date, tid).subscribe({
+    this.api.getSlots(this.form.appointment_date, this.form.therapist_id || null).subscribe({
       next: res => {
         this.slots.set(res.slots);
         if (!res.slots.includes(this.form.start_time)) this.form.start_time = '';
@@ -75,26 +75,6 @@ export class HomeComponent implements OnInit {
 
   nameOf(item: { name_ar: string; name_en: string }): string {
     return this.lang.lang() === 'ar' ? item.name_ar : item.name_en;
-  }
-
-  titleOf(item: TherapistItem): string {
-    return this.lang.lang() === 'ar' ? item.title_ar : item.title_en;
-  }
-
-  bioOf(item: TherapistItem): string {
-    return this.lang.lang() === 'ar' ? item.bio_ar : item.bio_en;
-  }
-
-  specialtyOf(item: TherapistItem): string {
-    return this.lang.lang() === 'ar' ? item.specialty_ar : item.specialty_en;
-  }
-
-  descOf(item: ServiceItem): string {
-    return this.lang.lang() === 'ar' ? item.description_ar : item.description_en;
-  }
-
-  scrollTo(id: string): void {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   submit(): void {
@@ -116,19 +96,18 @@ export class HomeComponent implements OnInit {
       })
       .subscribe({
         next: res => {
-          const reference = String(res['booking_reference'] ?? '');
-          const message =
-            this.lang.lang() === 'ar'
-              ? String(res['message_ar'] ?? '')
-              : String(res['message_en'] ?? '');
-          this.success.set({ reference, message });
+          this.success.set({
+            reference: String(res['booking_reference'] ?? ''),
+            message:
+              this.lang.lang() === 'ar'
+                ? String(res['message_ar'] ?? '')
+                : String(res['message_en'] ?? '')
+          });
           this.submitting.set(false);
-          this.form.notes = '';
           this.loadSlots();
         },
         error: err => {
-          const msg = err?.error?.message || this.lang.t('errorGeneric');
-          this.error.set(msg);
+          this.error.set(err?.error?.message || this.lang.t('errorGeneric'));
           this.submitting.set(false);
         }
       });

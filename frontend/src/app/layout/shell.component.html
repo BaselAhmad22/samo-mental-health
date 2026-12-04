@@ -1,0 +1,46 @@
+<div class="shell" [class.menu-open]="menuOpen">
+  <header class="topbar">
+    <a class="brand" routerLink="/" (click)="closeMenu()">
+      <img src="logo.svg" width="40" height="40" alt="" />
+      <span>
+        <strong>{{ lang.t('brand') }}</strong>
+        <small>{{ lang.lang() === 'ar' ? 'للصحة النفسية' : 'Mental Health' }}</small>
+      </span>
+    </a>
+
+    <nav class="nav" [class.open]="menuOpen">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">{{ lang.t('navHome') }}</a>
+      <a routerLink="/services" routerLinkActive="active" (click)="closeMenu()">{{ lang.t('navServices') }}</a>
+      <a routerLink="/team" routerLinkActive="active" (click)="closeMenu()">{{ lang.t('navTeam') }}</a>
+      <a routerLink="/about" routerLinkActive="active" (click)="closeMenu()">{{ lang.t('navAbout') }}</a>
+      <a routerLink="/book" routerLinkActive="active" (click)="closeMenu()">{{ lang.t('navBook') }}</a>
+    </nav>
+
+    <div class="actions">
+      <button type="button" class="lang" (click)="lang.toggle()">{{ lang.lang() === 'ar' ? 'EN' : 'عربي' }}</button>
+      <a class="cta" routerLink="/book" (click)="closeMenu()">{{ lang.t('ctaStart') }}</a>
+      <button type="button" class="burger" (click)="toggleMenu()" [attr.aria-label]="'menu'">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+    <router-outlet />
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <img src="logo.svg" width="36" height="36" alt="" />
+      <div>
+        <strong>{{ lang.t('brandFull') }}</strong>
+        <p>{{ lang.t('footerNote') }}</p>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a routerLink="/services">{{ lang.t('navServices') }}</a>
+      <a routerLink="/team">{{ lang.t('navTeam') }}</a>
+      <a routerLink="/book">{{ lang.t('navBook') }}</a>
+    </div>
+  </footer>
+</div>

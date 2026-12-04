@@ -1,0 +1,30 @@
+<div class="page about">
+  <section class="banner">
+    <div class="container section-head">
+      <img src="logo.svg" width="64" height="64" alt="" />
+      <h1>{{ lang.t('aboutTitle') }}</h1>
+      <p>{{ lang.t('aboutLead') }}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container values">
+      <article appReveal>
+        <h2>{{ lang.t('aboutValue1') }}</h2>
+        <p>{{ lang.t('aboutValue1Text') }}</p>
+      </article>
+      <article appReveal>
+        <h2>{{ lang.t('aboutValue2') }}</h2>
+        <p>{{ lang.t('aboutValue2Text') }}</p>
+      </article>
+      <article appReveal>
+        <h2>{{ lang.t('aboutValue3') }}</h2>
+        <p>{{ lang.t('aboutValue3Text') }}</p>
+      </article>
+    </div>
+    <div class="container cta-wrap" appReveal>
+      <a class="btn-primary" routerLink="/book">{{ lang.t('ctaStart') }}</a>
+      <a class="btn-outline dark" routerLink="/team">{{ lang.t('navTeam') }}</a>
+    </div>
+  </section>
+</div>

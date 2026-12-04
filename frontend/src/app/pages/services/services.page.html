@@ -1,0 +1,31 @@
+<div class="page services">
+  <section class="banner">
+    <div class="container section-head">
+      <h1>{{ lang.t('servicesTitle') }}</h1>
+      <p>{{ lang.t('servicesLead') }}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      @if (loading()) {
+        <p class="muted">{{ lang.t('loading') }}</p>
+      } @else {
+        <div class="grid">
+          @for (s of services(); track s.id; let i = $index) {
+            <article class="card" appReveal [style.--tone]="i % 3">
+              <div class="icon" [attr.data-icon]="s.icon_key"></div>
+              <h2>{{ nameOf(s) }}</h2>
+              <p>{{ descOf(s) }}</p>
+              <div class="meta">
+                <span>{{ s.duration_minutes }} {{ lang.t('minutes') }}</span>
+                <span>{{ lang.t('fromPrice') }} {{ s.price | number:'1.0-0' }}</span>
+              </div>
+              <a class="btn-primary" [routerLink]="['/book']" [queryParams]="{ service: s.id }">{{ lang.t('ctaStart') }}</a>
+            </article>
+          }
+        </div>
+      }
+    </div>
+  </section>
+</div>

@@ -21,6 +21,16 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.Property(x => x.TitleEn).HasMaxLength(160);
             e.Property(x => x.SpecialtyAr).HasMaxLength(200);
             e.Property(x => x.SpecialtyEn).HasMaxLength(200);
+            e.Property(x => x.EducationAr).HasMaxLength(240);
+            e.Property(x => x.EducationEn).HasMaxLength(240);
+            e.Property(x => x.LanguagesAr).HasMaxLength(120);
+            e.Property(x => x.LanguagesEn).HasMaxLength(120);
+            e.Property(x => x.SessionTypesAr).HasMaxLength(160);
+            e.Property(x => x.SessionTypesEn).HasMaxLength(160);
+            e.Property(x => x.QuoteAr).HasMaxLength(240);
+            e.Property(x => x.QuoteEn).HasMaxLength(240);
+            e.Property(x => x.AvailabilityAr).HasMaxLength(200);
+            e.Property(x => x.AvailabilityEn).HasMaxLength(200);
             e.Property(x => x.AvatarColor).HasMaxLength(20);
             e.Property(x => x.Initials).HasMaxLength(4);
         });
