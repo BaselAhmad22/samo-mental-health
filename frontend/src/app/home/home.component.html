@@ -1,0 +1,214 @@
+<div class="page" [class.is-ready]="revealed()">
+  <header class="site-header">
+    <a class="logo" href="#top" (click)="scrollTo('top'); $event.preventDefault()">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span class="logo-text">
+        <strong>{{ lang.t('brand') }}</strong>
+        <small>{{ lang.lang() === 'ar' ? 'للصحة النفسية' : 'Mental Health' }}</small>
+      </span>
+    </a>
+
+    <nav class="nav">
+      <button type="button" (click)="scrollTo('services')">{{ lang.t('navServices') }}</button>
+      <button type="button" (click)="scrollTo('team')">{{ lang.t('navTeam') }}</button>
+      <button type="button" (click)="scrollTo('book')">{{ lang.t('navBook') }}</button>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="lang-btn" (click)="lang.toggle()">
+        {{ lang.lang() === 'ar' ? 'EN' : 'عربي' }}
+      </button>
+      <button type="button" class="cta-sm" (click)="scrollTo('book')">{{ lang.t('ctaBook') }}</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-atmosphere" aria-hidden="true">
+        <div class="mist mist-a"></div>
+        <div class="mist mist-b"></div>
+        <div class="mist mist-c"></div>
+        <div class="soft-horizon"></div>
+      </div>
+
+      <div class="hero-copy">
+        <p class="eyebrow reveal">{{ lang.t('heroEyebrow') }}</p>
+        <h1 class="reveal d1">{{ lang.t('heroTitle') }}</h1>
+        <p class="lead reveal d2">{{ lang.t('heroLead') }}</p>
+        <div class="hero-actions reveal d3">
+          <button type="button" class="btn-primary" (click)="scrollTo('book')">{{ lang.t('ctaBook') }}</button>
+          <button type="button" class="btn-ghost" (click)="scrollTo('services')">{{ lang.t('ctaServices') }}</button>
+        </div>
+        <ul class="trust reveal d4">
+          <li>{{ lang.t('trust1') }}</li>
+          <li>{{ lang.t('trust2') }}</li>
+          <li>{{ lang.t('trust3') }}</li>
+        </ul>
+      </div>
+
+      <aside class="hero-panel reveal d2" aria-hidden="true">
+        <div class="breath-ring">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <p class="panel-caption">{{ lang.t('brandFull') }}</p>
+      </aside>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="section-head">
+        <h2>{{ lang.t('servicesTitle') }}</h2>
+        <p>{{ lang.t('servicesLead') }}</p>
+      </div>
+
+      @if (loading()) {
+        <p class="muted">{{ lang.t('loading') }}</p>
+      } @else {
+        <div class="service-grid">
+          @for (s of services(); track s.id; let i = $index) {
+            <article class="service-item" [style.--i]="i">
+              <div class="icon" [attr.data-icon]="s.icon_key"></div>
+              <h3>{{ nameOf(s) }}</h3>
+              <p>{{ descOf(s) }}</p>
+              <div class="meta">
+                <span>{{ s.duration_minutes }} {{ lang.t('minutes') }}</span>
+                <span>{{ lang.t('fromPrice') }} {{ s.price | number:'1.0-0' }}</span>
+              </div>
+            </article>
+          }
+        </div>
+      }
+    </section>
+
+    <section class="section team" id="team">
+      <div class="section-head">
+        <h2>{{ lang.t('teamTitle') }}</h2>
+        <p>{{ lang.t('teamLead') }}</p>
+      </div>
+
+      <div class="team-grid">
+        @for (t of therapists(); track t.id; let i = $index) {
+          <article class="therapist" [style.--i]="i">
+            <div class="avatar" [style.background]="t.avatar_color">{{ t.initials }}</div>
+            <div class="therapist-body">
+              <h3>{{ nameOf(t) }}</h3>
+              <p class="title">{{ titleOf(t) }}</p>
+              <p class="specialty">{{ specialtyOf(t) }}</p>
+              <p class="bio">{{ bioOf(t) }}</p>
+              <p class="years">{{ t.years_experience }} {{ lang.t('years') }}</p>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section class="section book" id="book">
+      <div class="section-head">
+        <h2>{{ lang.t('bookTitle') }}</h2>
+        <p>{{ lang.t('bookLead') }}</p>
+      </div>
+
+      <form class="booking-form" (ngSubmit)="submit()" #f="ngForm">
+        <div class="field">
+          <label for="full_name">{{ lang.t('labelName') }}</label>
+          <input id="full_name" name="full_name" [(ngModel)]="form.full_name" required minlength="2" />
+        </div>
+
+        <div class="field">
+          <label for="phone">{{ lang.t('labelPhone') }}</label>
+          <input id="phone" name="phone" [(ngModel)]="form.phone" required minlength="7" />
+        </div>
+
+        <div class="field">
+          <label for="email">{{ lang.t('labelEmail') }}</label>
+          <input id="email" name="email" type="email" [(ngModel)]="form.email" />
+        </div>
+
+        <div class="field">
+          <label for="service_id">{{ lang.t('labelService') }}</label>
+          <select id="service_id" name="service_id" [(ngModel)]="form.service_id" required>
+            <option [ngValue]="0" disabled>{{ lang.t('selectService') }}</option>
+            @for (s of services(); track s.id) {
+              <option [ngValue]="s.id">{{ nameOf(s) }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="therapist_id">{{ lang.t('labelTherapist') }}</label>
+          <select id="therapist_id" name="therapist_id" [(ngModel)]="form.therapist_id" (ngModelChange)="loadSlots()">
+            <option [ngValue]="0">{{ lang.t('anyTherapist') }}</option>
+            @for (t of therapists(); track t.id) {
+              <option [ngValue]="t.id">{{ nameOf(t) }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="appointment_date">{{ lang.t('labelDate') }}</label>
+          <input
+            id="appointment_date"
+            name="appointment_date"
+            type="date"
+            [min]="minDate()"
+            [(ngModel)]="form.appointment_date"
+            (ngModelChange)="loadSlots()"
+            required
+          />
+        </div>
+
+        <div class="field field-wide">
+          <label>{{ lang.t('labelTime') }}</label>
+          <div class="slots">
+            @if (slots().length === 0) {
+              <p class="muted">{{ lang.t('noSlots') }}</p>
+            } @else {
+              @for (slot of slots(); track slot) {
+                <button
+                  type="button"
+                  class="slot"
+                  [class.active]="form.start_time === slot"
+                  (click)="form.start_time = slot"
+                >
+                  {{ slot }}
+                </button>
+              }
+            }
+          </div>
+        </div>
+
+        <div class="field field-wide">
+          <label for="notes">{{ lang.t('labelNotes') }}</label>
+          <textarea id="notes" name="notes" rows="3" [(ngModel)]="form.notes"></textarea>
+        </div>
+
+        @if (error()) {
+          <p class="form-error field-wide">{{ error() }}</p>
+        }
+
+        @if (success(); as ok) {
+          <div class="form-success field-wide">
+            <strong>{{ lang.t('successTitle') }}</strong>
+            <p>{{ ok.message }}</p>
+            <p>{{ lang.t('reference') }}: <code>{{ ok.reference }}</code></p>
+          </div>
+        }
+
+        <div class="field-wide">
+          <button
+            type="submit"
+            class="btn-primary submit"
+            [disabled]="submitting() || !form.start_time || f.invalid"
+          >
+            {{ submitting() ? lang.t('submitting') : lang.t('submit') }}
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>{{ lang.t('footerNote') }}</p>
+  </footer>
+</div>

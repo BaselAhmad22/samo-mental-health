@@ -1,0 +1,38 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: samo-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: samo_mh
+      MYSQL_USER: samo
+      MYSQL_PASSWORD: samo_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - samo_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-prootpass"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: samo-api
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      PORT: "8080"
+      MYSQL_CONNECTION: "Server=mysql;Port=3306;Database=samo_mh;User=samo;Password=samo_pass;TreatTinyAsBoolean=true;"
+    ports:
+      - "8080:8080"
+
+volumes:
+  samo_mysql_data:

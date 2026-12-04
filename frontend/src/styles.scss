@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;500;600&display=swap');
+
+:root {
+  --bg: #f4f1ea;
+  --bg-soft: #f8f6f1;
+  --ink: #2c3330;
+  --ink-soft: #3f4a45;
+  --muted: #6a746e;
+  --line: rgba(74, 90, 80, 0.12);
+  --sage: #5b8a7a;
+  --teal: #7aa392;
+  --teal-deep: #3f6b5d;
+  --sand: #c4b398;
+  --font-display: 'Fraunces', 'IBM Plex Sans Arabic', serif;
+  --font-body: 'Source Sans 3', 'IBM Plex Sans Arabic', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% -10%, rgba(167, 201, 187, 0.35), transparent 42%),
+    radial-gradient(circle at 90% 0%, rgba(196, 179, 152, 0.22), transparent 36%),
+    linear-gradient(180deg, var(--bg-soft), var(--bg));
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: rgba(91, 138, 122, 0.22);
+}
